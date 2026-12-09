@@ -273,11 +273,10 @@ body.go .hero-proof{opacity:1}
 .revs-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
 .revs-head h2{font-size:clamp(40px,5.6vw,88px);margin-top:24px;max-width:13ch}
 .revs-head p{font-size:17.5px;color:color-mix(in oklch,var(--snowInk) 70%,transparent);max-width:40ch}
-.car{position:relative;margin-top:clamp(50px,8vh,80px);overflow:hidden;cursor:grab;touch-action:pan-y;padding:20px 0 40px}
+.car{position:relative;margin-top:clamp(50px,8vh,80px);overflow:hidden;touch-action:pan-y;padding:20px 0 40px}
 .car::before,.car::after{content:"";position:absolute;top:0;bottom:0;width:5%;z-index:2;pointer-events:none}
 .car::before{left:0;background:linear-gradient(90deg,var(--snow),transparent)}
 .car::after{right:0;background:linear-gradient(270deg,var(--snow),transparent)}
-.car.grabbing{cursor:grabbing}
 .car-track{display:flex;gap:20px;width:max-content;align-items:stretch}
 .car-track .cc{will-change:transform;backface-visibility:hidden}
 .car-track.wa{display:block;position:relative;width:100%}
@@ -491,7 +490,7 @@ html.touch .cc{box-shadow:0 0 0 1px color-mix(in oklch,var(--snowInk) 7%,transpa
 html.touch .midcta::before{filter:none;background:radial-gradient(closest-side,color-mix(in oklch,var(--red) 16%,transparent),transparent)}
 
 /* ================= NORMAL SYSTEM CURSOR ================= */
-body{cursor:auto}
+html body{cursor:auto!important}
 .cur,.cur-r{display:none!important}
 
 /* ================= MAP ================= */
