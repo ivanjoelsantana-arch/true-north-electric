@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "echo skip",
+  "buildCommand": "echo prebuilt static site",
+  "outputDirectory": "dist/true-north-electric"
+}
