@@ -70,6 +70,7 @@ export const page = (c) => {
 <title>${c.title}</title>
 <meta name="description" content="${c.description}">
 <meta name="theme-color" content="${c.bg}">
+<script>(function(){var t=matchMedia('(hover:none),(pointer:coarse)').matches;if(t)document.documentElement.classList.add('touch');})();</script>
 <meta property="og:title" content="${c.title}"><meta property="og:description" content="${c.description}"><meta property="og:image" content="assets/clips/hero.jpg"><meta property="og:type" content="website">
 <link rel="icon" href="assets/img/leaf.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

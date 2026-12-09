@@ -251,7 +251,7 @@ body.go .hero-proof{opacity:1}
 .midcta .acts{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 
 /* ================= PUSH-THROUGH (style F scrub) ================= */
-.stage{position:relative;height:330vh}
+.stage{position:relative;height:190vh}
 .stage .pin{position:sticky;top:0;height:100vh;overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .push-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:
@@ -273,12 +273,16 @@ body.go .hero-proof{opacity:1}
 .revs-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
 .revs-head h2{font-size:clamp(40px,5.6vw,88px);margin-top:24px;max-width:13ch}
 .revs-head p{font-size:17.5px;color:color-mix(in oklch,var(--snowInk) 70%,transparent);max-width:40ch}
-.car{position:relative;margin-top:clamp(50px,8vh,80px);overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);padding:20px 0 40px}
+.car{position:relative;margin-top:clamp(50px,8vh,80px);overflow:hidden;cursor:grab;touch-action:pan-y;padding:20px 0 40px}
+.car::before,.car::after{content:"";position:absolute;top:0;bottom:0;width:5%;z-index:2;pointer-events:none}
+.car::before{left:0;background:linear-gradient(90deg,var(--snow),transparent)}
+.car::after{right:0;background:linear-gradient(270deg,var(--snow),transparent)}
 .car.grabbing{cursor:grabbing}
-.car-track{display:flex;gap:20px;width:max-content;will-change:transform;align-items:stretch}
+.car-track{display:flex;gap:20px;width:max-content;align-items:stretch}
+.car-track .cc{will-change:transform;backface-visibility:hidden}
 .cc{flex:0 0 auto;width:clamp(290px,29vw,410px);display:flex;flex-direction:column;gap:20px;padding:30px 30px 24px;border-radius:26px;background:oklch(0.995 0.002 250);user-select:none;-webkit-user-select:none;
-  box-shadow:0 1px 0 color-mix(in oklch,var(--snowInk) 5%,transparent),0 0 0 1px color-mix(in oklch,var(--snowInk) 6%,transparent),0 34px 60px -34px color-mix(in oklch,var(--snowInk) 30%,transparent);transition:transform .5s var(--ease)}
-.cc:hover{transform:translateY(-6px)}
+  box-shadow:0 1px 0 color-mix(in oklch,var(--snowInk) 5%,transparent),0 0 0 1px color-mix(in oklch,var(--snowInk) 6%,transparent),0 34px 60px -34px color-mix(in oklch,var(--snowInk) 30%,transparent);transition:translate .5s var(--ease)}
+@media (hover:hover) and (pointer:fine){.cc:hover{translate:0 -6px}}
 .cc .stars svg.off{fill:color-mix(in oklch,var(--snowInk) 14%,transparent)}
 .cc .rc-src{color:color-mix(in oklch,var(--snowInk) 62%,transparent)}
 .cc .gg{background:var(--snowInk);color:var(--snow)}
@@ -345,7 +349,7 @@ body.go .hero-proof{opacity:1}
 .hp-cap small{display:block;font-size:11.5px;color:var(--dim);margin-top:4px}
 .hp-end{flex:0 0 auto;width:min(420px,80vw);height:min(68vh,600px);border-radius:24px;border:1px solid var(--hair);display:flex;flex-direction:column;justify-content:space-between;padding:34px;background:radial-gradient(90% 70% at 100% 0%,color-mix(in oklch,var(--red) 22%,transparent),transparent 70%),var(--bg2)}
 .hp-end h3{font-size:clamp(34px,3.4vw,52px)}
-@media (max-width:899px){.hs-track{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:20px;padding-bottom:40px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.hs-track::-webkit-scrollbar{display:none}.hs-intro{width:82vw}.hp,.hp-end{height:62vh;max-height:520px;scroll-snap-align:center}.hp.wide{aspect-ratio:auto;width:86vw}.hp.tall{aspect-ratio:auto;width:72vw}.hp img{transform:none}}
+@media (max-width:899px),(hover:none),(pointer:coarse){.hs-track{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:20px;padding-bottom:40px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.hs-track::-webkit-scrollbar{display:none}.hs-intro{width:82vw}.hp,.hp-end{height:62vh;max-height:520px;scroll-snap-align:center}.hp.wide{aspect-ratio:auto;width:86vw}.hp.tall{aspect-ratio:auto;width:72vw}.hp img{transform:none}}
 
 /* ================= FAMILY / ABOUT ================= */
 .fam{padding:clamp(120px,17vh,210px) 0}
@@ -457,3 +461,19 @@ footer.ft .wrap{position:relative;z-index:2}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .tick-t{animation:none}
 }
+
+/* ================= TOUCH / TABLET PERFORMANCE =================
+   Full-screen blend modes, backdrop blur on fixed bars and animated grain force the
+   whole page to repaint on every scroll frame on iPads and Android tablets. Swap them
+   for flat equivalents that look the same at a glance. */
+html.touch .grain,html.touch .grade,html.touch .cur,html.touch .cur-r{display:none!important}
+html.touch nav.nav.solid{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in oklch,var(--bg) 96%,transparent)}
+html.touch .mbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in oklch,var(--bg) 97%,transparent)}
+html.touch .mm{backdrop-filter:none;background:var(--bg)}
+html.touch .btn-ghost,html.touch .hero-eye{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in oklch,var(--bg) 62%,transparent)}
+html.touch .ob-media .rec,html.touch .fam-ph .tag{backdrop-filter:none;background:color-mix(in oklch,var(--bg) 82%,transparent)}
+html.touch .hero-grade,html.touch .push-grade{mix-blend-mode:normal;background:oklch(0.17 0.035 255);opacity:.42}
+html.touch .ft-aur{mix-blend-mode:normal}
+html.touch .ft-aur i,html.touch footer.ft .footfx .aurora{will-change:transform}
+html.touch .cc{box-shadow:0 0 0 1px color-mix(in oklch,var(--snowInk) 7%,transparent),0 18px 34px -24px color-mix(in oklch,var(--snowInk) 32%,transparent)}
+html.touch .midcta::before{filter:none;background:radial-gradient(closest-side,color-mix(in oklch,var(--red) 16%,transparent),transparent)}
