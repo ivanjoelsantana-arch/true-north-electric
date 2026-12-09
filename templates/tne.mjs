@@ -48,6 +48,16 @@ function media(m, c) {
   return `<figure class="ob-media" data-reveal><video class="lv" muted loop playsinline preload="none" poster="assets/clips/${m.src}.jpg" data-src="assets/clips/${m.src}.mp4" aria-label="${m.cap}"></video><span class="rec">Real footage</span><figcaption>${m.cap}</figcaption></figure>`;
 }
 
+// footer particles: CSS-only (compositor-animated), deterministic so builds are stable
+const ftParticles = () => {
+  let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const f = (n, d = 2) => n.toFixed(d);
+  const out = [];
+  for (let i = 0; i < 34; i++) out.push(`<i class="sn" style="left:${f(r() * 100, 1)}%;--sz:${f(r() * 2.6 + 1.6, 1)}px;--o:${f(r() * .45 + .2)};--d:${f(r() * 10 + 13, 1)}s;--dl:-${f(r() * 23, 1)}s;--sw:${f(r() * 26 + 8, 0)}px;--sd:${f(r() * 3 + 3, 1)}s"></i>`);
+  for (let i = 0; i < 14; i++) out.push(`<i class="em" style="left:${f(r() * 96 + 2, 1)}%;--sz:${f(r() * 2 + 2.4, 1)}px;--o:${f(r() * .4 + .55)};--d:${f(r() * 6 + 8, 1)}s;--dl:-${f(r() * 14, 1)}s;--sw:${f(r() * 18 + 6, 0)}px;--sd:${f(r() * 2 + 2.4, 1)}s"></i>`);
+  return out.join('');
+};
+
 export const page = (c) => {
   const R = Object.fromEntries(c.reviews.map((r) => [r.id, r]));
   const k = c.contact;
@@ -277,10 +287,34 @@ export const page = (c) => {
   </div>
 </div></section>
 
+<!-- ============ MAP ============ -->
+<section class="mapsec" id="map"><div class="wrap">
+  <div class="map-head">
+    <div><div class="lab" data-reveal>Find us</div><h2 data-split>${k.street}, <em>Morden.</em></h2></div>
+    <p data-reveal>Drop by the counter for parts and free advice, or call ahead and we’ll have it waiting.</p>
+  </div>
+  <div class="map-card" data-reveal>
+    <iframe class="map-frame" title="Map showing True North Electric at ${k.street}, ${k.city}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"
+      src="https://www.google.com/maps?q=${encodeURIComponent('True North Electric, ' + k.street + ', ' + k.city)}&z=15&output=embed"></iframe>
+    <div class="map-tint" aria-hidden="true"></div>
+    <button class="map-shield" type="button" aria-label="Interact with the map"><span>${I.arr}Click to explore the map</span></button>
+    <div class="map-pin" aria-hidden="true"><i></i></div>
+    <div class="map-info">
+      <div class="mono k">True North Electric</div>
+      <h3>${k.street}<br>${k.city}</h3>
+      <ul>${k.hours.map(([d, t]) => `<li><span>${d}</span><b>${t}</b></li>`).join('')}</ul>
+      <div class="map-acts">
+        <a class="btn btn-red" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(k.street + ', ' + k.city)}">Get directions ${I.arr}</a>
+        <a class="btn btn-ghost" href="tel:${k.tel}">${k.phone}</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <!-- ============ FOOTER ============ -->
 <footer class="ft">
   <div class="ft-aur" aria-hidden="true"><i></i><i></i><i></i></div>
-  <canvas class="ft-particles" id="ftP" aria-hidden="true"></canvas>
+  <div class="ft-fx" aria-hidden="true">${ftParticles()}</div>
   <div class="wrap">
     <h2 class="ft-h" data-split>${c.foot.h}</h2>
     <div class="ft-cta"><a class="ft-phone" href="tel:${k.tel}">${k.phone}</a><a class="btn btn-red" href="#quote" data-magnetic>Get my free quote ${I.arr}</a></div>
